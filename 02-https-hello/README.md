@@ -29,11 +29,16 @@ sequenceDiagram
 ## Files
 ```text
 02-https-hello/
-├── server/app.py        Python HTTPS server
-├── server/mini.cnf      Minimal OpenSSL config
-├── client/client.py     Python HTTPS client
-├── images/              Screenshots
-├── .gitignore           Keeps .pem and .key files out of Git
+├── server/
+│   ├──app.py               Python HTTPS server
+│   ├──mini.cnf             Minimal OpenSSL config
+├── client/     
+│   ├──client.py            Python HTTPS client
+├── images/                 Screenshots
+│   ├──client-side-service
+│   ├──server-ready
+│   ├──server-side-response
+│   ├──wireshark-traffic-capture
 └── README.md
 ```
 
@@ -76,7 +81,7 @@ Server response log:
 
 Successful result (`Status: 200`):
 
-![Client request success](images/client-request-success.png)
+![Client request success](images/client-request-service.png)
 
 ## Step 4: Capture in Wireshark
 1. Capture on **Adapter for loopback traffic capture**.
