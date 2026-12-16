@@ -1,4 +1,4 @@
-# 02 - HTTPS Client-Server Communication
+# HTTPS Client-Server Communication
 
 ## Objective
 Secure a simple HTTP client and server with TLS, then inspect the traffic in Wireshark.
