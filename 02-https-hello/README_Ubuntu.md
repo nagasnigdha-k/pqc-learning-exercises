@@ -262,7 +262,7 @@ Launch Wireshark on Windows.
 Open the captured file:
 
 ```text
-D:\Codespace\pqc-learning-exercises\02-https-hello\captures\https-hello.pcap
+cd ...pqc-learning-exercises\02-https-hello\captures\https-hello.pcap
 ```
 
 Select **File → Open**, navigate to the capture file, and open it.
