@@ -1,6 +1,6 @@
 
 const fs = require("fs");
-const { Agent } = require("undici");
+const { Agent, fetch } = require("undici");
 
 // Define the main asynchronous function for the HTTPS client
 async function main() {
@@ -22,7 +22,7 @@ async function main() {
         console.log(`[CLIENT] Request URL    : ${serverURL}`);
 
         // Load the server certificate
-        const certificate = fs.readFileSync("cert.pem");
+        const certificate = fs.readFileSync("server.crt");
 
         // Configure TLS certificate verification
         dispatcher = new Agent({
@@ -62,6 +62,8 @@ async function main() {
 
         console.log("\n[CLIENT] ERROR: Unable to communicate with the server.");
         console.log(`[CLIENT] Error details: ${error.message}`);
+        console.log("[CLIENT] Full error:", error);
+        console.log("[CLIENT] Cause:", error.cause);
         console.log("[CLIENT] Make sure the Flask server is running.");
 
     } finally {

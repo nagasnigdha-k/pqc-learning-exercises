@@ -197,7 +197,7 @@ openssl genrsa -out key.pem 2048
 Generate the self-signed certificate:
 
 ```bash
-openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 365 -nodes -subj "/CN=localhost" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost"
+openssl req -x509 -newkey rsa:2048 -keyout server.key -out server.crt -days 365 -nodes -subj "/CN=localhost" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost"
 ```
 
 The following files are generated:
@@ -222,7 +222,7 @@ pip install -r requirements.txt
 The Flask HTTPS server uses the generated certificate and private key through its TLS configuration:
 
 ```python
-ssl_context=("cert.pem", "key.pem")
+ssl_context=("server.crt", "server.key")
 ```
 
 Start the Flask server:
@@ -255,7 +255,7 @@ Install the required Node.js dependencies:
 npm install undici
 ```
 
-Ensure that the server's `cert.pem` file is available in the client directory.
+Ensure that the server's `server.crt` file is available in the client directory.
 
 Execute the client application:
 
